@@ -1,0 +1,19 @@
+{
+  "dataset": "jannis",
+  "task_type": "multi_class",
+  "metric_name": "Accuracy",
+  "direction": "up",
+  "experiment_id": "exp1a_xgboost",
+  "seed": 2,
+  "encoder_params": 0,
+  "pretrain_time_sec": 0.0,
+  "val_accuracy": 0.7159063768808216,
+  "val_roc_auc": null,
+  "test_accuracy": 0.7188918079770719,
+  "test_roc_auc": null,
+  "val_primary": 0.7159063768808216,
+  "test_primary": 0.7188918079770719,
+  "collapsed": false,
+  "downstream_time_sec": 4.230628318000527,
+  "best_iteration": 370
+}

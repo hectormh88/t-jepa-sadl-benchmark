@@ -1,0 +1,23 @@
+{
+  "experiment_id": "bonus_tiny_sadl_10pct",
+  "seed": 4,
+  "label_fraction": 0.1,
+  "source_pretrain_exp": "exp4b_tiny_sadl",
+  "encoder_params": 66912,
+  "pretrain_time_sec": 64.48828993799907,
+  "downstream_time_sec": 1.6074638800000685,
+  "val_accuracy": 0.6720040795512494,
+  "val_roc_auc": 0.7292261389776332,
+  "test_accuracy": 0.668332483426823,
+  "test_roc_auc": 0.7319194295366814,
+  "collapsed": false,
+  "best_epoch": 23,
+  "rankme_pooled": 2.719566999620125,
+  "rankme_pooled_centered": 14.94693983589152,
+  "rankme_flat": 22.40124920194793,
+  "rankme_flat_centered": 44.13797552732225,
+  "mean_dim_variance": 0.10378886759281158,
+  "dead_dim_fraction": 0.0,
+  "excitation_energy_flat": 0.11098401476499535,
+  "mean_sample_cosine": 0.8899676203727722
+}

@@ -1,0 +1,50 @@
+t-jepa-sadl-benchmark
+Copyright 2026 Héctor Martínez
+
+This product is licensed under the Apache License, Version 2.0 (the "License");
+you may not use this repository except in compliance with the License.
+
+================================================================================
+Third-Party Components & Attributions
+================================================================================
+
+This benchmark repository integrates two upstream open-source research
+repositories as unmodified git submodules (pinned to exact verified commits)
+and imports their Python modules at runtime. Each third-party repository
+retains its original MIT license and copyright notice:
+
+1. T-JEPA (https://github.com/jose-melo/t-jepa)
+   - Pinned commit: 98dda991dd5e5d12266b3557aa80a33c4e0a6606
+   - License: MIT License (see t-jepa/LICENSE)
+   - Copyright (c) 2024 Hugo Thimonier
+   - Paper: Hugo Thimonier, José Lucas de Melo Costa, Fabrice Popineau,
+     Arpad Rimmel, and Bich-Liên Doan, "T-JEPA: Augmentation-Free
+     Self-Supervised Learning for Tabular Data", ICLR 2025
+     (arXiv:2410.05016).
+   - Usage: Unmodified submodule imported by experiments/ for Encoder,
+     Predictors, MaskCollator, dataset loaders, and optimizer/weight
+     initialization utilities. Runtime forward-pass monkey-patches in
+     experiments/tjepa_sadl.py preserve mathematical equivalence without
+     altering upstream files. Downstream MLP architecture in
+     experiments/downstream.py follows t-jepa/src/models/mlp.py.
+
+2. SADL (https://github.com/zju3dv/SADL)
+   - Pinned commit: dc19e23622091251d84ce31cf69b6f8c9e5c493c
+   - License: MIT License (see SADL/LICENSE and SADL/NOTICE.md)
+   - Copyright (c) 2026 Junhan Sun, Hao Zhao, and Guofeng Zhang
+   - Paper: Junhan Sun, Yigui Feng, Mingzhe Liu, Haoyan Xu, Lei Ye,
+     Ziqi Han, Hanru Bai, Yanzhao Zhang, Hao Zhao, and Guofeng Zhang,
+     "SADL: On the Demand-Supply Geometry of Representation Collapse",
+     arXiv:2611.21596, 2026.
+   - Usage: Unmodified submodule imported by experiments/tjepa_sadl.py for
+     CanonicalCapacityMatching and VISRegularizer
+     (SADL/src/model/collapse_study/regularizers.py).
+   - Upstream note: SADL itself builds on LeWM / LeWorldModel (MIT License,
+     see SADL/NOTICE.md).
+
+3. Third-Party Tabular Datasets
+   - The six tabular datasets used in this benchmark (Higgs, Adult,
+     California Housing, Jannis, Helena, ALOI) are NOT redistributed or
+     relicensed in this repository. They are downloaded directly from the
+     upstream T-JEPA dataset archive via scripts/setup_data.sh and remain
+     subject to their respective original licenses and terms of use.

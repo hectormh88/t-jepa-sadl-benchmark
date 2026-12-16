@@ -1,0 +1,21 @@
+{
+  "dataset": "aloi",
+  "task_type": "multi_class",
+  "metric_name": "Accuracy",
+  "direction": "up",
+  "experiment_id": "exp1b_mlp_raw",
+  "seed": 2,
+  "encoder_params": 0,
+  "pretrain_time_sec": 0.0,
+  "val_loss": 0.10965993492691606,
+  "best_epoch": 63,
+  "downstream_time_sec": 27.558073144002265,
+  "mlp_params": 1370088,
+  "val_accuracy": 0.9732407407407407,
+  "val_roc_auc": null,
+  "test_accuracy": 0.9697222222222223,
+  "test_roc_auc": null,
+  "val_primary": 0.9732407407407407,
+  "test_primary": 0.9697222222222223,
+  "collapsed": false
+}

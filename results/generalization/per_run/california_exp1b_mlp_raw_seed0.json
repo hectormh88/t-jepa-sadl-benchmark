@@ -1,0 +1,22 @@
+{
+  "dataset": "california",
+  "task_type": "regression",
+  "metric_name": "RMSE",
+  "direction": "down",
+  "experiment_id": "exp1b_mlp_raw",
+  "seed": 0,
+  "encoder_params": 0,
+  "pretrain_time_sec": 0.0,
+  "val_loss": 0.23032452166080475,
+  "best_epoch": 55,
+  "downstream_time_sec": 3.736612082000647,
+  "mlp_params": 201473,
+  "val_rmse": 0.4799213744495242,
+  "val_r2": 0.7640965095201446,
+  "test_rmse": 0.45280926368863433,
+  "test_rmse_raw": 52236.61151637055,
+  "test_r2": 0.8020729315444528,
+  "val_primary": 0.4799213744495242,
+  "test_primary": 0.45280926368863433,
+  "collapsed": false
+}

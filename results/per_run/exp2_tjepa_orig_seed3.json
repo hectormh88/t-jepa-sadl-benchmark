@@ -1,0 +1,241 @@
+{
+  "experiment_id": "exp2_tjepa_orig",
+  "seed": 3,
+  "label_fraction": 1.0,
+  "encoder_params": 1810304,
+  "predictor_params": 271232,
+  "pretrain_time_sec": 116.50378826899941,
+  "downstream_time_sec": 11.526366785000391,
+  "val_accuracy": 0.528607853136155,
+  "val_roc_auc": 0.5574344629152006,
+  "test_accuracy": 0.528607853136155,
+  "test_roc_auc": 0.5516409035530647,
+  "collapsed": true,
+  "best_epoch": 13,
+  "mlp_params": 210590,
+  "rankme_pooled": 1.0617295610710278,
+  "rankme_pooled_centered": 25.788049873341365,
+  "rankme_flat": 1.3275338894968474,
+  "rankme_flat_centered": 77.3660640561923,
+  "rankme_max_pooled": 128.0,
+  "rankme_max_flat": 3712.0,
+  "mean_dim_variance": 3.897333954228088e-05,
+  "pooled_mean_dim_variance": 2.031888698184048e-06,
+  "dead_dim_fraction": 0.8860452586206896,
+  "excitation_energy_flat": 3.772256383863962e-05,
+  "excitation_energy_pooled": 2.270928869745689e-06,
+  "mean_sample_cosine": 0.9999621510505676,
+  "last_epoch_stats": {
+    "epoch": 30,
+    "jepa_loss": 0.0009079211436400762,
+    "lr": 0.0
+  },
+  "pretrain_history": [
+    {
+      "epoch": 1,
+      "jepa_loss": 0.6702385336355446,
+      "lr": 0.00016666666666666666
+    },
+    {
+      "epoch": 2,
+      "jepa_loss": 0.1050830815303949,
+      "lr": 0.0003333333333333333
+    },
+    {
+      "epoch": 3,
+      "jepa_loss": 0.006459942454277398,
+      "lr": 0.0005
+    },
+    {
+      "epoch": 4,
+      "jepa_loss": 0.0013834960611074482,
+      "lr": 0.0004983095894354857
+    },
+    {
+      "epoch": 5,
+      "jepa_loss": 0.0009472106010470466,
+      "lr": 0.0004932612176449559
+    },
+    {
+      "epoch": 6,
+      "jepa_loss": 0.0008174725051123186,
+      "lr": 0.0004849231551964771
+    },
+    {
+      "epoch": 7,
+      "jepa_loss": 0.0007719898705212461,
+      "lr": 0.00047340816008085306
+    },
+    {
+      "epoch": 8,
+      "jepa_loss": 0.0007416248067397794,
+      "lr": 0.0004588719528532341
+    },
+    {
+      "epoch": 9,
+      "jepa_loss": 0.0007223324375409706,
+      "lr": 0.0004415111107797445
+    },
+    {
+      "epoch": 10,
+      "jepa_loss": 0.0007200699506534471,
+      "lr": 0.00042156040946718344
+    },
+    {
+      "epoch": 11,
+      "jepa_loss": 0.0007015968626517242,
+      "lr": 0.00039928964792569654
+    },
+    {
+      "epoch": 12,
+      "jepa_loss": 0.0007022225059830626,
+      "lr": 0.000375
+    },
+    {
+      "epoch": 13,
+      "jepa_loss": 0.0006963413640905439,
+      "lr": 0.00034901994150978924
+    },
+    {
+      "epoch": 14,
+      "jepa_loss": 0.0007065279250264508,
+      "lr": 0.0003217008081777726
+    },
+    {
+      "epoch": 15,
+      "jepa_loss": 0.0007186729595631215,
+      "lr": 0.00029341204441673266
+    },
+    {
+      "epoch": 16,
+      "jepa_loss": 0.0007346773864792697,
+      "lr": 0.00026453620722761897
+    },
+    {
+      "epoch": 17,
+      "jepa_loss": 0.0007553913370322655,
+      "lr": 0.00023546379277238105
+    },
+    {
+      "epoch": 18,
+      "jepa_loss": 0.0007682041994758632,
+      "lr": 0.00020658795558326743
+    },
+    {
+      "epoch": 19,
+      "jepa_loss": 0.0007740958457587445,
+      "lr": 0.00017829919182222752
+    },
+    {
+      "epoch": 20,
+      "jepa_loss": 0.000788963715974972,
+      "lr": 0.0001509800584902108
+    },
+    {
+      "epoch": 21,
+      "jepa_loss": 0.0007995783497451567,
+      "lr": 0.00012500000000000006
+    },
+    {
+      "epoch": 22,
+      "jepa_loss": 0.0008145639360151893,
+      "lr": 0.00010071035207430351
+    },
+    {
+      "epoch": 23,
+      "jepa_loss": 0.0008291495378810937,
+      "lr": 7.843959053281663e-05
+    },
+    {
+      "epoch": 24,
+      "jepa_loss": 0.0008466110090737298,
+      "lr": 5.848888922025553e-05
+    },
+    {
+      "epoch": 25,
+      "jepa_loss": 0.0008561514672561506,
+      "lr": 4.112804714676593e-05
+    },
+    {
+      "epoch": 26,
+      "jepa_loss": 0.0008710607630657215,
+      "lr": 2.659183991914696e-05
+    },
+    {
+      "epoch": 27,
+      "jepa_loss": 0.0008811248056255768,
+      "lr": 1.5076844803522921e-05
+    },
+    {
+      "epoch": 28,
+      "jepa_loss": 0.0008907947378093072,
+      "lr": 6.7387823550440485e-06
+    },
+    {
+      "epoch": 29,
+      "jepa_loss": 0.000904172512069588,
+      "lr": 1.6904105645142442e-06
+    },
+    {
+      "epoch": 30,
+      "jepa_loss": 0.0009079211436400762,
+      "lr": 0.0
+    }
+  ],
+  "hparams": {
+    "model_dim_hidden": 128,
+    "model_dim_feedforward": 512,
+    "model_num_layers": 8,
+    "model_num_heads": 4,
+    "model_dropout_prob": 0.005,
+    "model_layer_norm_eps": 1e-05,
+    "model_act_func": "relu",
+    "model_feature_type_embedding": false,
+    "model_feature_index_embedding": false,
+    "n_cls_tokens": 1,
+    "pred_type": "transformer",
+    "pred_embed_dim": 64,
+    "pred_num_layers": 4,
+    "pred_num_heads": 4,
+    "pred_dim_feedforward": 256,
+    "pred_p_dropout": 0.005,
+    "pred_layer_norm_eps": 1e-05,
+    "pred_activation": "relu",
+    "mask_allow_overlap": false,
+    "mask_min_ctx_share": 0.15,
+    "mask_max_ctx_share": 0.4,
+    "mask_min_trgt_share": 0.15,
+    "mask_max_trgt_share": 0.4,
+    "mask_num_preds": 4,
+    "mask_num_encs": 1,
+    "batch_size": 512,
+    "epochs": 30,
+    "exp_start_lr": 0.0,
+    "exp_lr": 0.0005,
+    "exp_final_lr": 0.0,
+    "exp_warmup": 3,
+    "exp_weight_decay": 0.0,
+    "exp_final_weight_decay": 0.0,
+    "exp_ipe_scale": 1.0,
+    "exp_scheduler": true,
+    "exp_weight_decay_scheduler": false,
+    "exp_gradient_clipping": 1.0,
+    "model_ema_start": 0.996,
+    "model_ema_end": 1.0,
+    "init_type": "trunc_normal",
+    "use_amp_bf16": true,
+    "use_sadl": false,
+    "sadl_demand_reg": "visreg",
+    "sadl_sigreg_weight": 0.2,
+    "sadl_bridge_weight": 0.05,
+    "sadl_ridge": 0.001,
+    "sadl_snr": 9.0,
+    "sadl_demand_alpha": 0.5,
+    "sadl_mode": "reference_excitation_free_energy",
+    "sadl_sigreg_knots": 17,
+    "sadl_sigreg_num_proj": 256,
+    "sadl_visreg_eps": 1e-12,
+    "sadl_pooling": "full_tokens",
+    "sadl_full_batch_size": 256
+  }
+}

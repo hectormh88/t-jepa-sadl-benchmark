@@ -1,0 +1,21 @@
+{
+  "dataset": "helena",
+  "task_type": "multi_class",
+  "metric_name": "Accuracy",
+  "direction": "up",
+  "experiment_id": "exp1b_mlp_raw",
+  "seed": 2,
+  "encoder_params": 0,
+  "pretrain_time_sec": 0.0,
+  "val_loss": 2.674298217984065,
+  "best_epoch": 12,
+  "downstream_time_sec": 4.694990152998798,
+  "mlp_params": 856676,
+  "val_accuracy": 0.35521472392638037,
+  "val_roc_auc": null,
+  "test_accuracy": 0.3595092024539877,
+  "test_roc_auc": null,
+  "val_primary": 0.35521472392638037,
+  "test_primary": 0.3595092024539877,
+  "collapsed": false
+}

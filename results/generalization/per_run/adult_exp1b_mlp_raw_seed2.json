@@ -1,0 +1,21 @@
+{
+  "dataset": "adult",
+  "task_type": "binary_class",
+  "metric_name": "Accuracy",
+  "direction": "up",
+  "experiment_id": "exp1b_mlp_raw",
+  "seed": 2,
+  "encoder_params": 0,
+  "pretrain_time_sec": 0.0,
+  "val_loss": 0.3125171282335338,
+  "best_epoch": 12,
+  "downstream_time_sec": 3.466499655001826,
+  "mlp_params": 227073,
+  "val_accuracy": 0.8610030706243603,
+  "val_roc_auc": 0.9105237932561758,
+  "test_accuracy": 0.8548618219037871,
+  "test_roc_auc": 0.9088882054436414,
+  "val_primary": 0.8610030706243603,
+  "test_primary": 0.8548618219037871,
+  "collapsed": false
+}

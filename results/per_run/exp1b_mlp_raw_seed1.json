@@ -1,0 +1,16 @@
+{
+  "experiment_id": "exp1b_mlp_raw",
+  "seed": 1,
+  "label_fraction": 1.0,
+  "encoder_params": 0,
+  "pretrain_time_sec": 0.0,
+  "val_accuracy": 0.7045385007649159,
+  "val_roc_auc": 0.7759245913708007,
+  "val_loss": 0.5673943982690892,
+  "test_accuracy": 0.7058643549209587,
+  "test_roc_auc": 0.7772150499005963,
+  "collapsed": false,
+  "best_epoch": 23,
+  "downstream_time_sec": 9.837247975000537,
+  "mlp_params": 209665
+}

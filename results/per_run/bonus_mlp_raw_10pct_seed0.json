@@ -1,0 +1,16 @@
+{
+  "experiment_id": "bonus_mlp_raw_10pct",
+  "seed": 0,
+  "label_fraction": 0.1,
+  "encoder_params": 0,
+  "pretrain_time_sec": 0.0,
+  "val_accuracy": 0.6168281489036206,
+  "val_roc_auc": 0.6578810515654938,
+  "val_loss": 0.6582497992362373,
+  "test_accuracy": 0.6065272819989801,
+  "test_roc_auc": 0.6536259071175421,
+  "collapsed": false,
+  "best_epoch": 11,
+  "downstream_time_sec": 0.91561720700156,
+  "mlp_params": 209665
+}

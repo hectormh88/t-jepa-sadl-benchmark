@@ -1,0 +1,20 @@
+{
+  "dataset": "california",
+  "task_type": "regression",
+  "metric_name": "RMSE",
+  "direction": "down",
+  "experiment_id": "exp1a_xgboost",
+  "seed": 1,
+  "encoder_params": 0,
+  "pretrain_time_sec": 0.0,
+  "val_rmse": 0.3951504270978345,
+  "val_r2": 0.8400739934451994,
+  "test_rmse": 0.38808844915436913,
+  "test_rmse_raw": 44770.34190362204,
+  "test_r2": 0.8546095035191498,
+  "val_primary": 0.3951504270978345,
+  "test_primary": 0.38808844915436913,
+  "collapsed": false,
+  "downstream_time_sec": 0.31669862900162116,
+  "best_iteration": 901
+}

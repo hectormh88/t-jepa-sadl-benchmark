@@ -1,0 +1,247 @@
+{
+  "dataset": "helena",
+  "task_type": "multi_class",
+  "metric_name": "Accuracy",
+  "direction": "up",
+  "experiment_id": "exp2_tjepa_orig",
+  "seed": 1,
+  "encoder_params": 1808512,
+  "predictor_params": 271232,
+  "pretrain_time_sec": 76.25597578900124,
+  "val_loss": 3.1624408022757686,
+  "best_epoch": 26,
+  "downstream_time_sec": 11.808094642001379,
+  "mlp_params": 860800,
+  "val_accuracy": 0.23420245398773007,
+  "val_roc_auc": null,
+  "test_accuracy": 0.22837423312883437,
+  "test_roc_auc": null,
+  "val_primary": 0.23420245398773007,
+  "test_primary": 0.22837423312883437,
+  "collapsed": false,
+  "rankme_pooled": 1.0406770540952168,
+  "rankme_pooled_centered": 16.635535816016397,
+  "rankme_flat": 1.2213710201180004,
+  "rankme_flat_centered": 78.38891014233356,
+  "rankme_max_pooled": 128.0,
+  "rankme_max_flat": 3584.0,
+  "mean_dim_variance": 2.966548163385596e-05,
+  "pooled_mean_dim_variance": 1.6832923392939847e-06,
+  "dead_dim_fraction": 0.9221540178571429,
+  "excitation_energy_flat": 2.8722547784246623e-05,
+  "excitation_energy_pooled": 1.8931667560134473e-06,
+  "mean_sample_cosine": 0.9999704957008362,
+  "last_epoch_stats": {
+    "epoch": 30,
+    "jepa_loss": 0.001183832742015619,
+    "lr": 0.0
+  },
+  "pretrain_history": [
+    {
+      "epoch": 1,
+      "jepa_loss": 0.7721121464625443,
+      "lr": 0.00016666666666666666
+    },
+    {
+      "epoch": 2,
+      "jepa_loss": 0.2461732734400447,
+      "lr": 0.0003333333333333333
+    },
+    {
+      "epoch": 3,
+      "jepa_loss": 0.0269459274016542,
+      "lr": 0.0005
+    },
+    {
+      "epoch": 4,
+      "jepa_loss": 0.0039052769569403465,
+      "lr": 0.0004983095894354857
+    },
+    {
+      "epoch": 5,
+      "jepa_loss": 0.001900220357831383,
+      "lr": 0.0004932612176449559
+    },
+    {
+      "epoch": 6,
+      "jepa_loss": 0.0014598253229171922,
+      "lr": 0.0004849231551964771
+    },
+    {
+      "epoch": 7,
+      "jepa_loss": 0.0012719201230637655,
+      "lr": 0.00047340816008085306
+    },
+    {
+      "epoch": 8,
+      "jepa_loss": 0.0011844536022163263,
+      "lr": 0.0004588719528532341
+    },
+    {
+      "epoch": 9,
+      "jepa_loss": 0.0011428664634373076,
+      "lr": 0.0004415111107797445
+    },
+    {
+      "epoch": 10,
+      "jepa_loss": 0.0011344761933467472,
+      "lr": 0.00042156040946718344
+    },
+    {
+      "epoch": 11,
+      "jepa_loss": 0.0011510342799846342,
+      "lr": 0.00039928964792569654
+    },
+    {
+      "epoch": 12,
+      "jepa_loss": 0.0010808130016200022,
+      "lr": 0.000375
+    },
+    {
+      "epoch": 13,
+      "jepa_loss": 0.0010488972847008764,
+      "lr": 0.00034901994150978924
+    },
+    {
+      "epoch": 14,
+      "jepa_loss": 0.0010528205375251647,
+      "lr": 0.0003217008081777726
+    },
+    {
+      "epoch": 15,
+      "jepa_loss": 0.0010566222884849008,
+      "lr": 0.00029341204441673266
+    },
+    {
+      "epoch": 16,
+      "jepa_loss": 0.001075072944772863,
+      "lr": 0.00026453620722761897
+    },
+    {
+      "epoch": 17,
+      "jepa_loss": 0.0010756923849371694,
+      "lr": 0.00023546379277238105
+    },
+    {
+      "epoch": 18,
+      "jepa_loss": 0.0010730000212788582,
+      "lr": 0.00020658795558326743
+    },
+    {
+      "epoch": 19,
+      "jepa_loss": 0.0010813458910267247,
+      "lr": 0.00017829919182222752
+    },
+    {
+      "epoch": 20,
+      "jepa_loss": 0.0010912832216184475,
+      "lr": 0.0001509800584902108
+    },
+    {
+      "epoch": 21,
+      "jepa_loss": 0.0010985226132953078,
+      "lr": 0.00012500000000000006
+    },
+    {
+      "epoch": 22,
+      "jepa_loss": 0.0011066597031134336,
+      "lr": 0.00010071035207430351
+    },
+    {
+      "epoch": 23,
+      "jepa_loss": 0.0011156657480146034,
+      "lr": 7.843959053281663e-05
+    },
+    {
+      "epoch": 24,
+      "jepa_loss": 0.0011260489573573123,
+      "lr": 5.848888922025553e-05
+    },
+    {
+      "epoch": 25,
+      "jepa_loss": 0.0011353072857871504,
+      "lr": 4.112804714676593e-05
+    },
+    {
+      "epoch": 26,
+      "jepa_loss": 0.0011420829122480336,
+      "lr": 2.659183991914696e-05
+    },
+    {
+      "epoch": 27,
+      "jepa_loss": 0.0011552917335348406,
+      "lr": 1.5076844803522921e-05
+    },
+    {
+      "epoch": 28,
+      "jepa_loss": 0.0011634055610358863,
+      "lr": 6.7387823550440485e-06
+    },
+    {
+      "epoch": 29,
+      "jepa_loss": 0.0011730582999655663,
+      "lr": 1.6904105645142442e-06
+    },
+    {
+      "epoch": 30,
+      "jepa_loss": 0.001183832742015619,
+      "lr": 0.0
+    }
+  ],
+  "hparams": {
+    "model_dim_hidden": 128,
+    "model_dim_feedforward": 512,
+    "model_num_layers": 8,
+    "model_num_heads": 4,
+    "model_dropout_prob": 0.005,
+    "model_layer_norm_eps": 1e-05,
+    "model_act_func": "relu",
+    "model_feature_type_embedding": false,
+    "model_feature_index_embedding": false,
+    "n_cls_tokens": 1,
+    "pred_type": "transformer",
+    "pred_embed_dim": 64,
+    "pred_num_layers": 4,
+    "pred_num_heads": 4,
+    "pred_dim_feedforward": 256,
+    "pred_p_dropout": 0.005,
+    "pred_layer_norm_eps": 1e-05,
+    "pred_activation": "relu",
+    "mask_allow_overlap": false,
+    "mask_min_ctx_share": 0.15,
+    "mask_max_ctx_share": 0.4,
+    "mask_min_trgt_share": 0.15,
+    "mask_max_trgt_share": 0.4,
+    "mask_num_preds": 4,
+    "mask_num_encs": 1,
+    "batch_size": 512,
+    "epochs": 30,
+    "exp_start_lr": 0.0,
+    "exp_lr": 0.0005,
+    "exp_final_lr": 0.0,
+    "exp_warmup": 3,
+    "exp_weight_decay": 0.0,
+    "exp_final_weight_decay": 0.0,
+    "exp_ipe_scale": 1.0,
+    "exp_scheduler": true,
+    "exp_weight_decay_scheduler": false,
+    "exp_gradient_clipping": 1.0,
+    "model_ema_start": 0.996,
+    "model_ema_end": 1.0,
+    "init_type": "trunc_normal",
+    "use_amp_bf16": true,
+    "use_sadl": false,
+    "sadl_demand_reg": "visreg",
+    "sadl_sigreg_weight": 0.2,
+    "sadl_bridge_weight": 0.05,
+    "sadl_ridge": 0.001,
+    "sadl_snr": 9.0,
+    "sadl_demand_alpha": 0.5,
+    "sadl_mode": "reference_excitation_free_energy",
+    "sadl_sigreg_knots": 17,
+    "sadl_sigreg_num_proj": 256,
+    "sadl_visreg_eps": 1e-12,
+    "sadl_pooling": "full_tokens",
+    "sadl_full_batch_size": 256
+  }
+}

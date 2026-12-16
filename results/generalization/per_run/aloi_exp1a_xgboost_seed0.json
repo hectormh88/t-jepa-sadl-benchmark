@@ -1,0 +1,19 @@
+{
+  "dataset": "aloi",
+  "task_type": "multi_class",
+  "metric_name": "Accuracy",
+  "direction": "up",
+  "experiment_id": "exp1a_xgboost",
+  "seed": 0,
+  "encoder_params": 0,
+  "pretrain_time_sec": 0.0,
+  "val_accuracy": 0.9541666666666667,
+  "val_roc_auc": null,
+  "test_accuracy": 0.9506481481481481,
+  "test_roc_auc": null,
+  "val_primary": 0.9541666666666667,
+  "test_primary": 0.9506481481481481,
+  "collapsed": false,
+  "downstream_time_sec": 108.4910634250009,
+  "best_iteration": 199
+}

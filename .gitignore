@@ -1,0 +1,24 @@
+# Python / uv environments
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Raw third-party datasets (downloaded via scripts/setup_data.sh; never committed)
+dataset.zip
+t-jepa/datasets/*.csv
+t-jepa/datasets/*.arff
+t-jepa/datasets/*.zip
+
+# Checkpoints and training tracker logs
+checkpoints/
+wandb/
+lightning_logs/
+
+# Drafts and OS artifacts
+drafts/
+.DS_Store
+Thumbs.db

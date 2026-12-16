@@ -1,0 +1,14 @@
+{
+  "experiment_id": "exp1a_xgboost",
+  "seed": 0,
+  "label_fraction": 1.0,
+  "encoder_params": 0,
+  "pretrain_time_sec": 0.0,
+  "val_accuracy": 0.7303416624171342,
+  "val_roc_auc": 0.805854179271464,
+  "test_accuracy": 0.7266700662927078,
+  "test_roc_auc": 0.8041706013393152,
+  "collapsed": false,
+  "downstream_time_sec": 0.7933807889994569,
+  "best_iteration": 366
+}

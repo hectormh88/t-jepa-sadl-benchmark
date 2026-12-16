@@ -1,0 +1,23 @@
+{
+  "experiment_id": "bonus_tjepa_sadl_10pct",
+  "seed": 4,
+  "label_fraction": 0.1,
+  "source_pretrain_exp": "exp3_tjepa_sadl",
+  "encoder_params": 1810304,
+  "pretrain_time_sec": 166.13409926699933,
+  "downstream_time_sec": 1.7711473549989023,
+  "val_accuracy": 0.6571137174910759,
+  "val_roc_auc": 0.7252101221640197,
+  "test_accuracy": 0.6608873023967363,
+  "test_roc_auc": 0.7285380600109552,
+  "collapsed": false,
+  "best_epoch": 15,
+  "rankme_pooled": 4.640394075505387,
+  "rankme_pooled_centered": 60.163501353381335,
+  "rankme_flat": 96.5053001882779,
+  "rankme_flat_centered": 371.1680037217214,
+  "mean_dim_variance": 0.05126041918992996,
+  "dead_dim_fraction": 0.0,
+  "excitation_energy_flat": 0.05373359982895362,
+  "mean_sample_cosine": 0.9468461871147156
+}

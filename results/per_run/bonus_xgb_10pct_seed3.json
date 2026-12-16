@@ -1,0 +1,14 @@
+{
+  "experiment_id": "bonus_xgb_10pct",
+  "seed": 3,
+  "label_fraction": 0.1,
+  "encoder_params": 0,
+  "pretrain_time_sec": 0.0,
+  "val_accuracy": 0.7044365119836818,
+  "val_roc_auc": 0.7760134632802893,
+  "test_accuracy": 0.7041305456399796,
+  "test_roc_auc": 0.7749805621396649,
+  "collapsed": false,
+  "downstream_time_sec": 0.08680608899885556,
+  "best_iteration": 85
+}

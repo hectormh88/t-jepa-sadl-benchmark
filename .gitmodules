@@ -1,0 +1,8 @@
+[submodule "t-jepa"]
+	path = t-jepa
+	url = https://github.com/jose-melo/t-jepa.git
+	ignore = untracked
+[submodule "SADL"]
+	path = SADL
+	url = https://github.com/zju3dv/SADL.git
+	ignore = untracked

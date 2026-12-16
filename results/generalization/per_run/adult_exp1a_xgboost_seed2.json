@@ -1,0 +1,19 @@
+{
+  "dataset": "adult",
+  "task_type": "binary_class",
+  "metric_name": "Accuracy",
+  "direction": "up",
+  "experiment_id": "exp1a_xgboost",
+  "seed": 2,
+  "encoder_params": 0,
+  "pretrain_time_sec": 0.0,
+  "val_accuracy": 0.8769703172978506,
+  "val_roc_auc": 0.9308885304893826,
+  "test_accuracy": 0.8730808597748209,
+  "test_roc_auc": 0.9297996732968017,
+  "val_primary": 0.8769703172978506,
+  "test_primary": 0.8730808597748209,
+  "collapsed": false,
+  "downstream_time_sec": 0.167168412997853,
+  "best_iteration": 187
+}
