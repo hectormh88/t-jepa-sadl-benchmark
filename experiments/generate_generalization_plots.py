@@ -22,17 +22,17 @@ def plot_6dataset_grid(data: dict) -> Path:
     agg = {(r["dataset"], r["experiment_id"]): r for r in data["aggregated"]}
 
     datasets = [
-        ("higgs", "Higgs (HI — Binaria, D=28, 5 sem.)", 100.0, "Acc (%)", "up", (48, 76.5)),
-        ("adult", "Adult (AD — Binaria, D=14, 3 sem.)", 100.0, "Acc (%)", "up", (70, 91.0)),
-        ("california", "California (CA — Regresión, D=8, 3 sem.)", 1.0, "RMSE ↓", "down", (0.30, 1.15)),
-        ("jannis", "Jannis (JA — 4 clases, D=54, 3 sem.)", 100.0, "Acc (%)", "up", (50, 76.5)),
-        ("helena", "Helena (HE — 100 clases, D=27, 3 sem.)", 100.0, "Acc (%)", "up", (20, 41.5)),
-        ("aloi", "ALOI (AL — 1000 clases, D=128, 3 sem.)", 100.0, "Acc (%)", "up", (0, 112.0)),
+        ("higgs", "Higgs (HI — Binary, D=28, 5 seeds)", 100.0, "Acc (%)", "up", (48, 76.5)),
+        ("adult", "Adult (AD — Binary, D=14, 3 seeds)", 100.0, "Acc (%)", "up", (70, 91.0)),
+        ("california", "California (CA — Regression, D=8, 3 seeds)", 1.0, "RMSE ↓", "down", (0.30, 1.15)),
+        ("jannis", "Jannis (JA — 4-class, D=54, 3 seeds)", 100.0, "Acc (%)", "up", (50, 76.5)),
+        ("helena", "Helena (HE — 100-class, D=27, 3 seeds)", 100.0, "Acc (%)", "up", (20, 41.5)),
+        ("aloi", "ALOI (AL — 1000-class, D=128, 3 seeds)", 100.0, "Acc (%)", "up", (0, 112.0)),
     ]
 
     exps = [
         ("exp1a_xgboost", "XGB", "#2C3E50"),
-        ("exp1b_mlp_raw", "MLP\nBase", "#7F8C8D"),
+        ("exp1b_mlp_raw", "Raw\nMLP", "#7F8C8D"),
         ("exp2_tjepa_orig", "T-JEPA\nOrig", "#C0392B"),
         ("exp3_tjepa_sadl", "T-JEPA\n+SADL", "#27AE60"),
         ("exp4a_tiny_control", "Tiny\nCtrl", "#D35400"),
@@ -77,8 +77,8 @@ def plot_6dataset_grid(data: dict) -> Path:
             )
 
     fig.suptitle(
-        "Generalización de T-JEPA + SADL en los 6 Datasets Oficiales de T-JEPA (Receta Unificada sin Ajuste por Dataset)",
-        fontsize=13.5,
+        "T-JEPA + SADL Generalization Across All 6 Official T-JEPA Datasets (Unified Recipe, Zero Per-Dataset Tuning)",
+        fontsize=13.0,
         fontweight="bold",
         y=0.99,
     )
@@ -116,8 +116,8 @@ def plot_6dataset_health(data: dict) -> Path:
     ax1.set_xticks(x)
     ax1.set_xticklabels(ds_labels, fontsize=9.2)
     ax1.set_ylim(0, 112)
-    ax1.set_ylabel("Dimensiones Muertas (%) ↓", fontsize=10.5, fontweight="bold")
-    ax1.set_title("Dimensiones Muertas en Embeddings de Validación (6 Datasets)", fontsize=11.5, fontweight="bold")
+    ax1.set_ylabel("Dead Dimensions (%) ↓", fontsize=10.5, fontweight="bold")
+    ax1.set_title("Dead Dimensions in Validation Embeddings (6 Datasets)", fontsize=11.5, fontweight="bold")
     ax1.grid(axis="y", linestyle="--", alpha=0.35)
     ax1.legend(loc="upper left", fontsize=8.3, ncol=2)
 
@@ -132,8 +132,8 @@ def plot_6dataset_health(data: dict) -> Path:
     ax2.set_xticks(x)
     ax2.set_xticklabels(ds_labels, fontsize=9.2)
     ax2.set_ylim(0.8, 380)
-    ax2.set_ylabel("RankMe (Effective Rank, flat — escala log) ↑", fontsize=10.5, fontweight="bold")
-    ax2.set_title("Rango Efectivo (RankMe) de Embeddings (6 Datasets)", fontsize=11.5, fontweight="bold")
+    ax2.set_ylabel("RankMe (Effective Rank, flat — log scale) ↑", fontsize=10.5, fontweight="bold")
+    ax2.set_title("Effective Rank (RankMe) of Validation Embeddings (6 Datasets)", fontsize=11.5, fontweight="bold")
     ax2.grid(axis="y", linestyle="--", alpha=0.35)
     ax2.legend(loc="upper right", fontsize=8.0, ncol=2)
 

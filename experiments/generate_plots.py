@@ -35,18 +35,18 @@ def plot_benchmark_comparison(summary: dict) -> Path:
 
     main_items = [
         ("exp1a_xgboost", "Exp 1A\nXGBoost", "#2C3E50"),
-        ("exp1b_mlp_raw", "Exp 1B\nMLP Base", "#7F8C8D"),
+        ("exp1b_mlp_raw", "Exp 1B\nRaw MLP", "#7F8C8D"),
         ("exp2_tjepa_orig", "Exp 2\nT-JEPA Orig\n(1.81M)", "#C0392B"),
-        ("exp3c_tjepa_donly_nobridge", "Exp 3c\nSolo Demanda\n(λ_S=0)", "#E67E22"),
+        ("exp3c_tjepa_donly_nobridge", "Exp 3c\nDemand-only\n(λ_S=0)", "#E67E22"),
         ("exp3_tjepa_sadl", "Exp 3\nT-JEPA+SADL\n(1.81M)", "#27AE60"),
-        ("exp3b_tjepa_sadl_noreg", "Exp 3b\n+SADL\nsin [REG]", "#16A085"),
+        ("exp3b_tjepa_sadl_noreg", "Exp 3b\n+SADL\nno [REG]", "#16A085"),
         ("exp4a_tiny_control", "Exp 4A\nTiny Ctrl\n(67K)", "#D35400"),
         ("exp4b_tiny_sadl", "Exp 4B\nTiny+SADL\n(67K)", "#2980B9"),
     ]
 
     bonus_items = [
         ("bonus_xgb_10pct", "XGBoost\n(10%)", "#2C3E50"),
-        ("bonus_mlp_raw_10pct", "MLP Base\n(10%)", "#7F8C8D"),
+        ("bonus_mlp_raw_10pct", "Raw MLP\n(10%)", "#7F8C8D"),
         ("bonus_tjepa_sadl_10pct", "T-JEPA+SADL\n1.81M (10%)", "#27AE60"),
         ("bonus_tiny_sadl_10pct", "Tiny+SADL\n67K (10%)", "#2980B9"),
     ]
@@ -62,12 +62,12 @@ def plot_benchmark_comparison(summary: dict) -> Path:
 
     bars1 = ax1.bar(x1, means1, yerr=stds1, capsize=4, color=colors1, alpha=0.9, edgecolor="black", linewidth=0.7)
     ax1.axhline(agg["exp1a_xgboost"]["accuracy_mean"] * 100, color="#2C3E50", linestyle="--", linewidth=1.2, alpha=0.7, label="XGBoost (72.53%)")
-    ax1.axhline(agg["exp1b_mlp_raw"]["accuracy_mean"] * 100, color="#7F8C8D", linestyle=":", linewidth=1.3, alpha=0.8, label="MLP Base (70.67%)")
+    ax1.axhline(agg["exp1b_mlp_raw"]["accuracy_mean"] * 100, color="#7F8C8D", linestyle=":", linewidth=1.3, alpha=0.8, label="Raw MLP (70.67%)")
     ax1.set_xticks(x1)
     ax1.set_xticklabels(labels1, fontsize=8.8)
     ax1.set_ylim(48, 76.5)
     ax1.set_ylabel("Test Accuracy (%)", fontsize=11, fontweight="bold")
-    ax1.set_title("Higgs (100% Etiquetas) — Accuracy en Test (Media ± DE)", fontsize=12, fontweight="bold")
+    ax1.set_title("Higgs (100% Labels) — Test Accuracy (Mean ± SD)", fontsize=12, fontweight="bold")
     ax1.grid(axis="y", linestyle="--", alpha=0.35)
     ax1.legend(loc="lower right", fontsize=9)
 
@@ -97,7 +97,7 @@ def plot_benchmark_comparison(summary: dict) -> Path:
     ax2.set_xticklabels(labels2, fontsize=8.8)
     ax2.set_ylim(55, 74.5)
     ax2.set_ylabel("Test Accuracy (%)", fontsize=11, fontweight="bold")
-    ax2.set_title("Bonus: Régimen 10% Etiquetas\n(Preentrenamiento 100% sin etiquetas)", fontsize=11.5, fontweight="bold")
+    ax2.set_title("Bonus: 10% Labels Regime\n(100% Unlabeled Pretraining)", fontsize=11.5, fontweight="bold")
     ax2.grid(axis="y", linestyle="--", alpha=0.35)
 
     for bar, m, s, (k, _, _) in zip(bars2, means2, stds2, bonus_items):
@@ -128,7 +128,7 @@ def plot_sadl_dynamics(summary: dict) -> Path:
     curves = [
         ("exp3_tjepa_sadl", [0, 1, 2, 3, 4], "Exp 3: T-JEPA+SADL (1.81M)", "#27AE60"),
         ("exp4b_tiny_sadl", [0, 1, 2, 3, 4], "Exp 4B: Tiny+SADL (67K)", "#2980B9"),
-        ("exp3c_tjepa_donly_nobridge", [0, 1, 2], "Exp 3c: Solo Demanda (λ_S=0)", "#E67E22"),
+        ("exp3c_tjepa_donly_nobridge", [0, 1, 2], "Exp 3c: Demand-only (λ_S=0)", "#E67E22"),
     ]
     for exp_id, seeds, label, color in curves:
         hists = load_histories(exp_id, seeds)
@@ -141,9 +141,9 @@ def plot_sadl_dynamics(summary: dict) -> Path:
         ax1.fill_between(epochs, k_m - k_s, k_m + k_s, color=color, alpha=0.16)
         ax1.plot(epochs, q_m, color=color, linewidth=1.4, linestyle="--", alpha=0.8, label=f"{label} — Demand $q$")
 
-    ax1.set_xlabel("Época de Preentrenamiento", fontsize=11, fontweight="bold")
-    ax1.set_ylabel("Capacidad Normalizada ($k, q \\in [0, 1]$)", fontsize=11, fontweight="bold")
-    ax1.set_title("Dinámica Oferta ($k$) vs Demanda ($q$) durante Preentrenamiento", fontsize=11.5, fontweight="bold")
+    ax1.set_xlabel("Pretraining Epoch", fontsize=11, fontweight="bold")
+    ax1.set_ylabel("Normalized Capacity ($k, q \\in [0, 1]$)", fontsize=11, fontweight="bold")
+    ax1.set_title("Supply ($k$) vs. Demand ($q$) Dynamics During Pretraining", fontsize=11.5, fontweight="bold")
     ax1.set_ylim(-0.02, 1.02)
     ax1.grid(True, linestyle="--", alpha=0.35)
     ax1.legend(loc="center right", bbox_to_anchor=(0.99, 0.34), fontsize=8.0, ncol=1, framealpha=0.95)
@@ -151,9 +151,9 @@ def plot_sadl_dynamics(summary: dict) -> Path:
     # Right: Representation Health — RankMe (flat) and Dead Dim Fraction
     health_items = [
         ("exp2_tjepa_orig", "Exp 2\nT-JEPA\nOrig", "#C0392B"),
-        ("exp3c_tjepa_donly_nobridge", "Exp 3c\nSolo Dem.\n(λ_S=0)", "#E67E22"),
+        ("exp3c_tjepa_donly_nobridge", "Exp 3c\nDem.-only\n(λ_S=0)", "#E67E22"),
         ("exp3_tjepa_sadl", "Exp 3\nT-JEPA\n+SADL", "#27AE60"),
-        ("exp3b_tjepa_sadl_noreg", "Exp 3b\n+SADL\nsin [REG]", "#16A085"),
+        ("exp3b_tjepa_sadl_noreg", "Exp 3b\n+SADL\nno [REG]", "#16A085"),
         ("exp4a_tiny_control", "Exp 4A\nTiny\nCtrl", "#D35400"),
         ("exp4b_tiny_sadl", "Exp 4B\nTiny\n+SADL", "#2980B9"),
     ]
@@ -166,15 +166,15 @@ def plot_sadl_dynamics(summary: dict) -> Path:
 
     b1 = ax2.bar(x - w / 2, rk_vals, width=w, yerr=rk_stds, capsize=3, color="#2E86C1", alpha=0.9, edgecolor="black", linewidth=0.7, label="RankMe (flat) ↑")
     ax2_twin = ax2.twinx()
-    b2 = ax2_twin.bar(x + w / 2, dead_vals, width=w, color="#E74C3C", alpha=0.78, edgecolor="black", linewidth=0.7, label="Dims Muertas (%) ↓")
+    b2 = ax2_twin.bar(x + w / 2, dead_vals, width=w, color="#E74C3C", alpha=0.78, edgecolor="black", linewidth=0.7, label="Dead Dims (%) ↓")
 
     ax2.set_xticks(x)
     ax2.set_xticklabels(labels, fontsize=8.8)
     ax2.set_ylabel("RankMe (Effective Rank, flat) ↑", fontsize=10.5, fontweight="bold", color="#2E86C1")
-    ax2_twin.set_ylabel("Dimensiones Muertas (%) ↓", fontsize=10.5, fontweight="bold", color="#C0392B")
+    ax2_twin.set_ylabel("Dead Dimensions (%) ↓", fontsize=10.5, fontweight="bold", color="#C0392B")
     ax2.set_ylim(0, 115)
     ax2_twin.set_ylim(0, 108)
-    ax2.set_title("Salud Interna de Embeddings en Validación (Anti-Colapso)", fontsize=11.5, fontweight="bold")
+    ax2.set_title("Validation Embedding Health (Anti-Collapse Diagnostics)", fontsize=11.5, fontweight="bold")
     ax2.grid(axis="y", linestyle="--", alpha=0.3)
 
     for bar, v, s in zip(b1, rk_vals, rk_stds):
