@@ -7,7 +7,7 @@
 
 **Stabilizing Tabular Joint-Embedding Predictive Architectures ([T-JEPA](https://github.com/jose-melo/t-jepa)) using Supply And Demand Loss ([SADL](https://github.com/zju3dv/SADL)) — with zero architectural modifications and zero extra trainable parameters.**
 
-This repository provides a fully reproducible, leak-free **6-dataset tabular benchmark** (136 runs total across Higgs, Adult, California Housing, Jannis, Helena, and ALOI), including controlled ablations (removing `[REG]` tokens and removing the SADL supply bridge $\lambda_S = 0$), a **27× smaller encoder compression study**, a **10% low-label regime study**, and an empirical characterization of **non-BatchNorm collapse boundaries** on high-dimensional sparse tabular data.
+This repository provides a fully reproducible, leak-free **6-dataset tabular benchmark** (**193 runs total**: **136 Phase 1 runs** isolating unmodified T-JEPA vs. T-JEPA + SADL across Higgs, Adult, California Housing, Jannis, Helena, and ALOI, plus a **57-run Phase 2 extension** evaluating objective-level recipes inspired by [`360°-JEPA`](https://github.com/DeepCybo-PhysAI/360-JEPA) on top of T-JEPA + SADL). Phase 1 includes controlled ablations (removing `[REG]` tokens and removing the SADL supply bridge $\lambda_S = 0$), a **27× smaller encoder compression study**, a **10% low-label regime study**, and an empirical characterization of **non-BatchNorm collapse boundaries** on high-dimensional sparse tabular data.
 
 ---
 
@@ -28,6 +28,10 @@ This repository provides a fully reproducible, leak-free **6-dataset tabular ben
 4. **Empirical Boundary Condition without BatchNorm (`ALOI`, $D = 128$ sparse, 1,000 classes):**
    - Although `Exp 3` rescues collapse on ALOI (`31.13% → 84.37%`, `2/3 → 0/3` collapses), partial degradation persists (`55.8%` dead dims) and `Exp 4B` (Tiny, $d=32$, $T/d = 4.03$) still collapses in `2/3` seeds.
    - Controlled diagnostics isolate the mechanism (dropout noise exploitation in `.train()` mode vs. `LayerNorm2` affine shrinkage when deterministic without `BatchNorm1d`), empirically illuminating the non-BatchNorm limitation highlighted in Section 5 of the SADL paper.
+5. **Phase 2 Extension — 360°-JEPA-Inspired Objectives on 6/6 Datasets (57 Runs, [Section 5](#5-phase-2-extension-360-jepa-inspired-objectives-66-datasets-57-runs)):**
+   - **Drop-in universal upgrade (`P2A`: parameter-free `F.layer_norm` on teacher targets + `L1` loss):** 5 lines of code, **0 extra params**, **0% runtime overhead**. Rescues sparse **ALOI (`84.37 ± 8.91% → 92.91 ± 2.16%`, `+8.54 pp`**, dead dims cut `55.8% → 25.6%`, seed 1 reaches `95.31%` surpassing XGBoost `95.06%`), improves **5/6 datasets** (now beating Raw MLP on **5/6** including Helena `36.43%`), and cuts cross-seed standard deviation on **6/6 datasets** (`−21%` to `−88%`, `0/18` collapses).
+   - **Sharp $T/d$ transition for visible-token supervision (`P2B`, `context_weight=0.5`):** boosts dense low-$T/d$ datasets ($T/d \le 0.25$: **Helena `36.66%` (`+0.67 pp`)**, **Higgs `71.98%` (`+0.31 pp`, AUC `0.7982`)**, **California `0.423`**; `0.0%` dead dims across `12/12` runs), but destabilizes individual seeds once $T/d \ge 0.43$ (`Jannis`, `ALOI`).
+   - **Negative transfer findings from scratch:** centered prototype cross-entropy (`360°-JEPA-P`) collapses to the uniform fixed point (`ent ≈ 1.0`) for $D \ge 28$ without a pretrained backbone, and global `clip_grad_norm_(active, 1.0)` + `2×` predictor LR starves SADL's `VISReg` gradient during warmup (`Higgs 72.13% → 52.86%`).
 
 ---
 
@@ -117,7 +121,46 @@ For full transparency when interpreting Higgs numbers across the literature:
 
 ---
 
-## 5. Reproducibility Quick Start
+## 5. Phase 2 Extension: 360°-JEPA-Inspired Objectives (6/6 Datasets, 57 Runs)
+
+> **Experimental Separation Note:** Sections 1–4 above strictly preserve the pure A/B comparison of unmodified T-JEPA vs. T-JEPA + SADL (Phase 1, 136 runs). This Phase 2 extension lives in separate scripts ([`experiments/tjepa_360_phase2.py`](experiments/tjepa_360_phase2.py), [`experiments/run_phase2_360jepa.py`](experiments/run_phase2_360jepa.py)) and separate logs ([`results/phase2_360jepa/`](results/phase2_360jepa/)), testing which non-geometric objective mechanisms from [`360°-JEPA`](https://github.com/DeepCybo-PhysAI/360-JEPA) (`arXiv:2612.22573`) transfer to **from-scratch tabular T-JEPA + SADL** on identical fixed splits, architectures (`d=128, L=8`), SADL weights ($\lambda_D=0.2, \lambda_S=0.05$), and downstream evaluators.
+
+### 5.1 Unified 6-Dataset Results (3 Paired Seeds `[0, 1, 2]`, Sorted by $T/d$)
+
+| Dataset (Metric) | $T/d$ | Phase 1 `Exp 3` *(MSE + SADL)* | **`P2A`: Target `F.layer_norm` + L1** | **`P2B`: `P2A` + Visible (`0.5`)** | Raw MLP | XGBoost | Key Takeaway |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **California** *(RMSE ↓)* | `0.07` | `0.427 ± 0.022` *(0.0% dead)* | **`0.423 ± 0.017`** *(0.0% dead)* | **`0.423 ± 0.016`** *(0.0% dead)* | `0.467` | `0.393` | Both improve & cut variance |
+| **Adult** *(Acc ↑)* | `0.12` | `85.55 ± 0.30%` *(0.0% dead)* | **`85.63 ± 0.21%`** *(0.0% dead)* | `85.54 ± 0.10%` *(0.0% dead)* | `85.47%` | `87.14%` | `P2A` leads (`+0.08 pp`) |
+| **Helena** *(Acc ↑, 100-cls)* | `0.22` | `35.99 ± 0.44%` *(0.0% dead)* | **`36.43 ± 0.28%`** *(0.0% dead)* | **`36.66 ± 0.25%`** *(0.0% dead)* | `36.13%` | `37.03%` | `P2B` `+0.67 pp` (beats MLP & Tiny) |
+| **Higgs** *(Acc ↑, bin.)* | `0.23` | `71.67 ± 0.23%` *(5s: `71.74%`)* | `71.52 ± 0.03%` *(0.0% dead)* | **`71.98 ± 0.13%`** *(AUC `0.7982`)* | `70.67%` | `72.53%` | `P2B` `+0.31 pp` (wins 3/3 seeds) |
+| **Jannis** *(Acc ↑, 4-cls)* | `0.43` | `70.78 ± 0.30%` *(0.0% dead)* | **`70.83 ± 0.23%`** *(0.1% dead)* | `69.20 ± 2.35%` *(14.7% dead)* | `69.95%` | `71.83%` | `P2A` wins; `P2B` degrades s0 (`66.5%`) |
+| **ALOI** *(Acc ↑, 1000-cls)* | `1.01` | `84.37 ± 8.91%` *(55.8% dead)* | **`92.91 ± 2.16%`** *(25.6% dead)* | `76.51 ± 27.77%` *(58.4% dead)* | `96.95%` | `95.06%` | **`P2A` `+8.54 pp`** (s1 `95.31%` > XGB) |
+
+![Phase 2 6-Dataset Comparison](results/figures/phase2_6datasets_comparison.png)
+
+### 5.2 Mechanistic Findings & Controlled Failure Diagnostics
+
+| Benchmark | Diagnostic Variant | Seeds | Test Score | `RankMe(flat)` | Dead Dims | Collapses | Mechanistic Interpretation |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **Higgs** | `P2V`: Raw `MSE + Visible (0.5)` | 1 | `67.77%` *(AUC `0.7644`)* | `13.5` | `15.7%` | `0/1` | **Strict synergy:** visible supervision without target LN hurts MSE (`-4.1 pp`) |
+| **Higgs** | `P2B-Soft`: `LN+L1 + Visible (0.15)` | 3 | `71.62 ± 0.17%` *(AUC `0.7957`)* | `65.9` | `0.0%` | `0/3` | Smooth monotonic dose-response (`0.0→71.52%`, `0.15→71.62%`, `0.5→71.98%`) |
+| **Higgs** | `P2C`: `P2B + 2× Pred LR + NormClip` | 1 | `52.86%` *(AUC `0.5275`)* | `1.7` | `97.5%` | `1/1` | Global L2 norm clip scales down SADL's `VISReg` gradient during epochs 1–3 |
+| **Higgs** | `P2D-Clean`: Prototype CE (`360°-JEPA-P`) | 1 | `54.59%` *(AUC `0.5754`)* | `4.0` | `56.9%` | `1/1` | Centered prototypes stall at uniform fixed point (`ent = 0.998`) from scratch |
+| **California** | `P2D-Clean`: Prototype CE (`360°-JEPA-P`) | 3 | `0.432 ± 0.023` RMSE | `23.4` | `0.0%` | `0/3` | Stable on low-$D$ (`ent = 0.54`), but continuous `L1` (`0.423`) wins regression |
+| **California** | `P2C`: `P2B + 2× Pred LR + NormClip` | 1 | `0.500` RMSE | `8.9` | `0.0%` | `0/1` | Degrades `+0.077` RMSE vs. `P2B` (`0.423`) |
+| **ALOI Full** | `P2B-Soft`: `LN+L1 + Visible (0.15)` | 3 | `73.05 ± 35.52%` | `21.3` | `43.3%` | `0/3` | Strong on s0 (`91.92%`) & s1 (`95.16%`), but even `0.15` triggers s2 drop (`32.08%`) |
+| **ALOI Full** | `P2D-Clean`: Prototype CE (`360°-JEPA-P`) | 1 | `0.09%` | `1.2` | `100.0%` | `1/1` | Total uniform-prototype collapse (`ent = 1.000`) |
+| **ALOI Tiny** | `P2A / P2B / P2C / P2D` ($T/d=4.03$) | 1 ea | `48.7 / 14.2 / 45.0 / 0.1%` | `1.4–1.5` | `99.9%` | `1/4` | Confirms $T/d \gg 1$ geometric PE-spoofing cannot be fixed by JEPA loss alone |
+
+1. **Why `P2A` (`F.layer_norm` + `L1`) rescues sparse ALOI (`+8.54 pp`) and cuts variance on 6/6 datasets:** T-JEPA's `target_encoder` ends in learnable `layernorm2` and uses raw `MSELoss`. Parameter-free `F.layer_norm` on targets blocks `layernorm2` affine scale shrinkage, while `L1` resists sparse outlier spikes — adding zero parameters and zero pretraining time overhead.
+2. **Practical rule for visible-token supervision (`P2B`):** Reusing `TransformerPredictor`'s previously discarded context tokens (`x[:, :N_ctxt]`) reliably improves representation quality when $T/d \le 0.25$ (`CA, AD, HE, HI`; `0.0%` dead dims across 12/12 runs), but amplifies contraction pressure at $T/d \ge 0.43$ (`JA, AL`). Default to **`P2A` universally**, and enable **`P2B` (`context_weight=0.5`)** only when $T/d \le 0.25$.
+3. **Why `360°-JEPA-P` prototypes fail from scratch on $D \ge 28$:** `360°-JEPA` adapts a pretrained `DINOv3-L` backbone with strong initial token variance; from random initialization (`trunc_normal std=0.02`), centered teacher logits remain near zero (`ent → 1.0`), eliminating discriminative JEPA gradients.
+
+![Phase 2 Mechanistic Diagnostics](results/figures/phase2_360jepa_diagnostics.png)
+
+---
+
+## 6. Reproducibility Quick Start
 
 ### Prerequisites
 - Linux with NVIDIA CUDA GPU (tested on RTX 4070 Ti SUPER 16GB, CUDA 12.6)
@@ -149,9 +192,13 @@ uv run python experiments/run_all_experiments.py
 # Generalization study on remaining 5 datasets (CA, AD, HE, JA, AL; 90 runs)
 uv run python experiments/run_generalization_benchmark.py
 
-# Regenerate all figures in results/figures/
+# Phase 2 Extension: 360-JEPA-inspired objectives across all 6 datasets (P2A & P2B)
+uv run python experiments/run_phase2_360jepa.py --benchmarks california adult helena higgs jannis aloi --variants p2a_ln_l1 p2b_ln_l1_vis --seeds 0 1 2
+
+# Regenerate all figures in results/figures/ (Phase 1 + Phase 2)
 uv run python experiments/generate_plots.py
 uv run python experiments/generate_generalization_plots.py
+uv run python experiments/generate_phase2_plots.py
 ```
 
 ### Repository Layout
@@ -165,40 +212,46 @@ t-jepa-sadl-benchmark/
 │   ├── data.py                              # Leak-free preprocessing across all 6 datasets
 │   ├── metrics.py                           # RankMe, dead dims, f_Z, cosine, Acc/AUC/RMSE/R2
 │   ├── tjepa_sadl.py                        # Clean T-JEPA + SADL integration (0 extra params)
+│   ├── tjepa_360_phase2.py                  # Phase 2: 360-JEPA-inspired objectives (LN+L1, visible, prototypes)
 │   ├── downstream.py                        # T-JEPA MLP (linear_per_feature) & XGBoost evaluators
 │   ├── smoke_test_adult.py                  # 1-epoch Adult smoke test & equivalence verification
 │   ├── run_all_experiments.py               # Multi-seed Higgs protocol + ablations + 10% bonus
 │   ├── run_generalization_benchmark.py      # Multi-seed 5-dataset extension & 6-dataset merge
+│   ├── run_phase2_360jepa.py                # Phase 2 multi-dataset runner (57 runs)
 │   ├── generate_plots.py                    # Higgs performance & SADL dynamics figures
-│   └── generate_generalization_plots.py     # 6-dataset comparison & health figures
+│   ├── generate_generalization_plots.py     # 6-dataset comparison & health figures
+│   └── generate_phase2_plots.py             # Phase 2 6-dataset & mechanistic diagnostic figures
 ├── data_splits/                             # Exact fixed split indices (*.npz) & splits_summary.json
 ├── results/
-│   ├── figures/                             # Publication-ready PNG figures
+│   ├── figures/                             # Publication-ready PNG figures (Phase 1 + Phase 2)
 │   ├── per_run/                             # 46 per-seed JSON logs with epoch histories (Higgs)
-│   └── generalization/per_run/              # 90 per-seed JSON logs with epoch histories (CA/AD/HE/JA/AL)
+│   ├── generalization/per_run/              # 90 per-seed JSON logs with epoch histories (CA/AD/HE/JA/AL)
+│   └── phase2_360jepa/                      # 57 Phase 2 per-seed JSON logs + aggregated JSON/CSV
 ├── reports/
 │   ├── REPORTE_RESULTADOS_HIGGS_ES.md       # Detailed Higgs experimental report (Spanish)
-│   └── REPORTE_GENERALIZACION_6_DATASETS_ES.md  # Detailed 6-dataset report (Spanish)
+│   ├── REPORTE_GENERALIZACION_6_DATASETS_ES.md  # Detailed 6-dataset report (Spanish)
+│   └── REPORTE_FASE2_360JEPA_ES.md          # Detailed Phase 2 report (Spanish)
 ├── scripts/setup_data.sh                    # Automated dataset download & split verification
 ├── results_summary.{json,csv}               # Higgs aggregated & per-seed metrics
-├── results_generalization.{json,csv}        # Unified 6-dataset metrics
+├── results_generalization.{json,csv}        # Unified 6-dataset Phase 1 metrics
 ├── LICENSE                                  # Apache License 2.0
 └── NOTICE                                   # Third-party attributions & MIT notices
 ```
 
 ---
 
-## 6. License & Attribution
+## 7. License & Attribution
 
 - **Original benchmark code, scripts, and documentation:** Licensed under the **Apache License, Version 2.0** (see [`LICENSE`](LICENSE)).
 - **Third-party submodules:** [`t-jepa`](https://github.com/jose-melo/t-jepa) (Copyright 2024 Hugo Thimonier) and [`SADL`](https://github.com/zju3dv/SADL) (Copyright 2026 Junhan Sun, Hao Zhao, and Guofeng Zhang) are included unmodified as git submodules and remain under their respective **MIT Licenses**. See [`NOTICE`](NOTICE) for full attributions.
+- **Phase 2 inspiration:** The Phase 2 objective ablations (`experiments/tjepa_360_phase2.py`) were independently implemented from scratch in PyTorch inspired by [`360°-JEPA`](https://github.com/DeepCybo-PhysAI/360-JEPA) (MIT License); no code or weights from `360-JEPA` are redistributed here.
 - **Datasets:** Third-party tabular datasets (Higgs, Adult, California Housing, Jannis, Helena, ALOI) are not redistributed or relicensed here and retain their original licenses.
 
 ---
 
-## 7. Citations
+## 8. Citations
 
-If you build on this benchmark, please cite both upstream papers:
+If you build on this benchmark, please cite the upstream papers:
 
 ```bibtex
 @inproceedings{thimonier2025tjepa,
@@ -219,10 +272,19 @@ If you build on this benchmark, please cite both upstream papers:
   journal = {arXiv preprint arXiv:2611.21596},
   year    = {2026}
 }
+
+@article{zhang2026panoramicjepa,
+  title   = {{360$^{\circ}$-JEPA}: Latent Prediction Is All You Need},
+  author  = {Yao Zhang and Shijie Lian and Bin Yu and Haishan Liu and Changti Wu
+             and Hang Phung and Zheng Hu and Ruoqi Yang and Tao Luo and Kai Hu
+             and Yichao Du and Zhirui Zhang and Zhaoyang Zeng and Yu Wu and Kai Chen},
+  journal = {arXiv preprint arXiv:2612.22573},
+  year    = {2026}
+}
 ```
 
 ---
 
-## 8. Development & AI Transparency
+## 9. Development & AI Transparency
 
-This benchmark repository was designed, implemented, debugged, executed, and documented in collaboration with **Gemini 4 Neon** through **Google Antigravity**, under human direction, protocol specification, and final review by the repository author. All empirical metrics reported above were produced by real, unmocked GPU executions logged verbatim in [`results_summary.json`](results_summary.json) and [`results_generalization.json`](results_generalization.json), and every script in [`experiments/`](experiments/) is provided to reproduce the findings independently.
+This benchmark repository was designed, implemented, debugged, executed, and documented in collaboration with **Gemini 4 Neon** through **Google Antigravity**, under human direction, protocol specification, and final review by the repository author. All empirical metrics reported above were produced by real, unmocked GPU executions logged verbatim in [`results_summary.json`](results_summary.json), [`results_generalization.json`](results_generalization.json), and [`results/phase2_360jepa/results_phase2_360jepa.json`](results/phase2_360jepa/results_phase2_360jepa.json), and every script in [`experiments/`](experiments/) is provided to reproduce the findings independently.
